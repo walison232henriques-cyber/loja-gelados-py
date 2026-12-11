@@ -16,16 +16,13 @@ precos = {
 total = 0  # variável referente à acumulação de valores.
 
 while True:
-    # CORREÇÃO 1: aceitar minúsculo e espaços em branco.
-    # Antes, "cp" ou " cp " era rejeitado como sabor inválido.
+    #  aceitar minúsculo e espaços em branco.
     sabor = input('Qual sabor desejado? (CP, AC): ').strip().upper()
     if sabor != 'CP' and sabor != 'AC':
         print('Sabor inválido, tente novamente.')
         continue
 
-    # CORREÇÃO 2: tamanho inválido não volta para o sabor.
-    # Antes, ao errar o tamanho, o programa pedia o sabor de novo.
-    # Agora ele repete só a pergunta do tamanho.
+    #  tamanho inválido não volta para o sabor, ele repete só a pergunta do tamanho.
     while True:
         tamanho = input('Qual o tamanho desejado? (P, M, G): ').strip().upper()
         if tamanho != 'P' and tamanho != 'M' and tamanho != 'G':
@@ -35,10 +32,6 @@ while True:
 
     total += precos[sabor][tamanho]
 
-    # CORREÇÃO 3: resposta inválida repete a pergunta "pedir mais?".
-    # Antes, ao digitar algo diferente de "sim"/"não", o programa
-    # mostrava a mensagem e voltava para pedir um novo sabor,
-    # obrigando o usuário a fazer outro pedido sem querer.
     while True:
         # Aceita "nao" sem acento, "sim"/"não" em minúsculo/maiúsculo.
         continuar = input('Deseja pedir algo mais? (sim/não): ').strip().lower()
@@ -52,6 +45,5 @@ while True:
     if continuar == 'não' or continuar == 'nao':
         break
 
-# CORREÇÃO 4: formatar o total com 2 casas decimais.
-# Antes, saía "R$20.0". Agora sai "R$ 20,00".
+#formatar o total com 2 casas decimais.
 print(f'O total a ser pago é R$ {total:.2f}'.replace('.', ',') + '.')

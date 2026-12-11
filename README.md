@@ -1,4 +1,4 @@
-# Loja de Gelados do Walison Henriques - Versão Python
+# Loja de Gelados do Walison Henriques - Versão Python atividade universitária.
 
 Programa em Python da loja de gelados, com cardápio, pedido e total automático.
 
